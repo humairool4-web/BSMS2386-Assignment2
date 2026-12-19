@@ -228,8 +228,10 @@ with k4:
     st.metric("Valid observations", f"{len(data):,}", help="Rows remaining after MGS, tenure, date and blank-value filtering")
 
 # -------------------- TABS --------------------
-tab_overview, tab_calcs, tab_data, tab_method = st.tabs([
-    "📊 Dashboard", "🧮 Bond calculations", "🗂️ Data", "ℹ️ Method & source"
+tab_overview, tab_calcs, tab_data = st.tabs([
+    "📊 Dashboard",
+    "🧮 Bond calculations",
+    "🗂️ Data"
 ])
 
 with tab_overview:
@@ -384,47 +386,6 @@ with tab_data:
         st.markdown("### Trading volume overview")
         vol = pd.to_numeric(data["volume"], errors="coerce").fillna(0)
         st.metric("Total recorded volume", f"{vol.sum():,.0f}")
-
-with tab_method:
-    st.markdown("### Method, units and data source")
-    st.markdown("""
-**Data source:** Bank Negara Malaysia, Daily Benchmark Government Securities Yields  
-[Open BNM data catalogue](https://data.bnm.gov.my/data-catalogue/benchmark_yields_daily)
-
-**Assignment period:** 1 December 2025 to 30 November 2026  
-**Comparison dates:** 1 December 2025 and 30 November 2026  
-**Instrument:** Malaysian Government Securities (MGS)  
-**Tenures:** 3-year, 5-year, 7-year and 10-year
-
-**Yield curve slope**
-
-\\[
-\\text{Slope (bps)} = (\\text{10-year yield} - \\text{3-year yield}) \\times 100
-\\]
-
-**Bond valuation assumptions**
-
-- Face value = RM1,000,000
-- Annual coupon rate = 4%
-- Coupon payment every six months = RM20,000
-- Number of periods = years × 2
-- Periodic yield = annual yield ÷ 2
-- Redemption value = RM1,000,000
-
-**Price formula**
-
-\\[
-P = C\\left[\\frac{1-(1+i)^{-n}}{i}\\right] + FV(1+i)^{-n}
-\\]
-
-where C is the half-yearly coupon, i is the half-yearly yield, n is the number of half-yearly periods and FV is the face value.
-
-**Data cleaning:** The app keeps MGS records for the four required tenures and the assignment period, then excludes rows with missing date or closing yield. The row count and number of excluded blank rows are displayed in the sidebar/data tab for the loaded file.
-""")
-    st.markdown("### Important limitation")
-    st.warning("The bond price calculations use the assignment's simplified fixed-coupon and semiannual discounting assumptions. They are not quoted market prices of individual MGS securities. The dataset and the yield curve alone cannot predict future interest rates.")
-    st.markdown("### Submission reminder")
-    st.write("The assignment also requires a separate 250–300 word advice to trustees, an AI log with at least three prompts and improvements, one AI limitation/test, and a signed AI-use declaration in the report. These written submission items are not replaced by the dashboard.")
 
 st.divider()
 st.caption("BSMS 2386 · Assignment 2: Reading the Yield Curve | Prepared with Python, Streamlit, Pandas and Plotly")
